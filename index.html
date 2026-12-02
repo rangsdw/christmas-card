@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Pengalaman 3D Animated ASCII</title>
+  <meta name="description"
+    content="Halaman ucapan Merry Christmas interaktif dengan latar 3D Animated ASCII WebGL, intro tetesan air, pohon pinus bertahap, kereta Santa, dan iringan musik Natal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Figtree:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    document.documentElement.dataset.letterState = "intro";
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main-content">Lewati ke konten utama</a>
+  <canvas id="glcanvas" aria-label="Latar Belakang 3D Animated ASCII Christmas"></canvas>
+  <div class="bg-scrim" aria-hidden="true"></div>
+  <div class="error-banner" id="errorBanner" role="alert"></div>
+
+  <div class="led-strip" aria-hidden="true">
+    <svg class="led-wire" viewBox="0 0 1200 32" preserveAspectRatio="none">
+      <path d="M0,4 Q100,24 200,4 Q300,24 400,4 Q500,24 600,4 Q700,24 800,4 Q900,24 1000,4 Q1100,24 1200,4" />
+    </svg>
+    <ul class="led-row">
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+      <li class="led-bulb keep-motion"></li>
+    </ul>
+  </div>
+
+  <div class="envelope-stage keep-motion" id="envelopeStage" aria-hidden="true">
+    <button id="btnOpenEnvelope" class="envelope-btn keep-motion" type="button" tabindex="-1"
+      aria-label="Buka surat ucapan Merry Christmas">
+      <span class="env-box keep-motion">
+        <span class="env-aura keep-motion" aria-hidden="true"></span>
+        <span class="env-back"></span>
+        <span class="env-rays keep-motion" aria-hidden="true"></span>
+        <span class="env-core keep-motion" aria-hidden="true"></span>
+        <svg class="env-pocket" viewBox="0 0 320 216" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 160,118 0,216" class="env-fold-side" />
+          <polygon points="320,0 160,118 320,216" class="env-fold-side" />
+          <polygon points="0,216 160,104 320,216" class="env-fold-bottom" />
+          <path d="M0,0 L160,118 L320,0 M0,216 L160,104 L320,216" class="env-fold-seam" />
+        </svg>
+        <svg class="env-flap keep-motion" viewBox="0 0 320 128" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 320,0 160,122" class="env-flap-shape" />
+          <polyline points="0,0 160,122 320,0" class="env-fold-seam" />
+        </svg>
+        <span class="env-seal keep-motion" aria-hidden="true">
+          <svg class="env-seal-star" viewBox="0 0 24 24">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" />
+          </svg>
+        </span>
+        <span class="env-fx" aria-hidden="true">
+          <span class="env-burst keep-motion"></span>
+          <span class="env-ring keep-motion"></span>
+          <span class="env-ring env-ring--outer keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+          <span class="env-spark keep-motion"></span>
+        </span>
+      </span>
+      <span class="env-caption">Surat Natal telah tiba, klik amplop untuk membuka</span>
+    </button>
+  </div>
+
+  <div class="gacha-flash keep-motion" id="gachaFlash" aria-hidden="true"></div>
+
+  <main id="main-content" class="page-content keep-motion">
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-copy greeting-card greeting-card--hero">
+          <div class="card-ornament" aria-hidden="true">
+            <span class="card-ornament-line"></span>
+            <span class="card-ornament-dot"></span>
+          </div>
+          <h1 class="hero-title">Merry Christmas</h1>
+          <p class="hero-sub">
+            Dari satu tetes kristal di malam Natal, tumbuh cahaya bintang dan sukacita.
+          </p>
+          <div class="hero-actions">
+            <button id="btnHeroAudio" class="btn btn--primary" type="button" data-active="false" aria-expanded="false"
+              aria-controls="vinylPlayer">Putar Musik</button>
+            <button id="btnHeroReplay" class="btn btn--outline" type="button">Ulangi intro</button>
+            <a class="text-link" href="#makna">Jelajahi kisah</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-veil" id="makna">
+      <div class="container">
+        <div class="spread-grid">
+          <article class="spread-prose greeting-card" data-reveal>
+            <div class="card-ornament" aria-hidden="true">
+              <span class="card-ornament-line"></span>
+              <span class="card-ornament-dot"></span>
+            </div>
+            <h2 class="section-title">Dari satu tetes cahaya menuju kehangatan Natal</h2>
+            <p>
+              <strong>Merry Christmas</strong> bukan sekadar perayaan di pengujung tahun, melainkan
+              momen untuk melambat sejenak, mensyukuri perjalanan yang sudah dilalui, dan menyalakan
+              kembali kehangatan bagi orang-orang tercinta.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-band" id="ucapan">
+      <div class="container">
+        <div class="closing-inner greeting-card greeting-card--closing" data-reveal>
+          <div class="card-ornament" aria-hidden="true">
+            <span class="card-ornament-line"></span>
+            <span class="card-ornament-dot"></span>
+            <span class="card-ornament-line"></span>
+          </div>
+          <h2 class="section-title">Selamat Hari Natal dan menyambut tahun baru</h2>
+          <p class="closing-copy">
+            Semoga kedamaian, kesehatan, tawa hangat bersama keluarga, dan semangat baru selalu
+            menyertai langkah Anda sepanjang musim liburan ini hingga tahun yang akan datang.
+          </p>
+          <p class="card-signoff">Dengan hangat di malam Natal</p>
+          <div class="closing-actions">
+            <button id="btnBackTopReplay" class="btn btn--quiet" type="button">Kembali ke atas</button>
+            <button id="btnFooterTheme" class="btn btn--outline" type="button">Ganti tema warna</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer keep-motion">
+    <div class="container footer-inner">
+      <span class="footer-brand">Merry Christmas</span>
+    </div>
+  </footer>
+
+  <audio id="bgAudio" src="./audio/merry-christmas-please-dont-call.mp3" loop preload="metadata"></audio>
+
+  <aside class="vinyl-player keep-motion" id="vinylPlayer" aria-label="Pemutar musik piringan hitam" aria-hidden="true">
+    <div class="vinyl-panel keep-motion" id="vinylPanel" aria-hidden="true">
+      <div class="vinyl-title" id="vinylTitle">Merry Christmas, Please Don&rsquo;t Call</div>
+      <div class="vinyl-seek-wrap">
+        <span class="vinyl-track" aria-hidden="true">
+          <span class="vinyl-track-fill" id="vinylTrackFill"></span>
+        </span>
+        <input id="vinylSeek" class="vinyl-seek" type="range" min="0" max="100" value="0" step="0.1"
+          aria-label="Garis putar audio" />
+      </div>
+    </div>
+
+    <div class="vinyl-stage">
+      <span class="vinyl-glow keep-motion" aria-hidden="true"></span>
+      <button id="btnVinylToggle" class="vinyl-disc-btn" type="button" aria-expanded="false" aria-controls="vinylPanel"
+        aria-label="Buka atau tutup info lagu">
+        <span class="vinyl-disc keep-motion" aria-hidden="true">
+          <span class="vinyl-label">
+            <span class="vinyl-spindle"></span>
+          </span>
+        </span>
+      </button>
+      <span class="vinyl-arm keep-motion" aria-hidden="true">
+        <svg class="vinyl-arm-svg" viewBox="0 0 38 60" aria-hidden="true">
+          <circle cx="27" cy="11" r="6" class="vinyl-arm-pivot" stroke-width="2" />
+          <path d="M27 11 L21 38 L13 48" fill="none" class="vinyl-arm-rod" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <rect x="8" y="45" width="7" height="10" rx="2" transform="rotate(36 11.5 50)" class="vinyl-arm-head" />
+        </svg>
+      </span>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("glcanvas");
+      const errorBanner = document.getElementById("errorBanner");
+
+      function showError(msg) {
+        errorBanner.style.display = "flex";
+        errorBanner.textContent = msg;
+      }
+
+      const gl = canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        powerPreference: "high-performance",
+      }) || canvas.getContext("experimental-webgl", { alpha: false });
+
+      if (!gl) {
+        showError("Browser Anda tidak mendukung WebGL.\nSilakan gunakan Chrome, Edge, atau Firefox terbaru.");
+        return;
+      }
+
+      // 1. 32-glyph fine-grained density atlas (POT 2048x64 with trilinear mipmaps)
+      const GLYPHS = [" ", ".", "`", "'", ",", ":", ";", "-", "~", "_", "^", "!", "i", "|", "/", "\\", "=", "+", "*", "?", "v", "c", "x", "z", "X", "u", "%", "#", "S", "8", "&", "@"];
+      const CELL_SIZE = 64;
+      const atlasCanvas = document.createElement("canvas");
+      atlasCanvas.width = GLYPHS.length * CELL_SIZE; // 2048 px (POT)
+      atlasCanvas.height = CELL_SIZE; // 64 px (POT)
+      const actx = atlasCanvas.getContext("2d");
+      const bgImg = actx.createImageData(atlasCanvas.width, atlasCanvas.height);
+      for (let p = 3; p < bgImg.data.length; p += 4) {
+        bgImg.data[p] = 255;
+      }
+      actx.putImageData(bgImg, 0, 0);
+      const glyphLum = 255;
+      actx.fillStyle = `rgb(${glyphLum}, ${glyphLum}, ${glyphLum})`;
+      actx.font = 'bold 48px Consolas, "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", monospace';
+      actx.textAlign = "center";
+      actx.textBaseline = "middle";
+      for (let i = 0; i < GLYPHS.length; i++) {
+        actx.fillText(GLYPHS[i], i * CELL_SIZE + CELL_SIZE * 0.5, CELL_SIZE * 0.52);
+      }
+
+      const atlasTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, atlasTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+      function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(sh) || "Unknown shader error";
+          gl.deleteShader(sh);
+          throw new Error(info);
+        }
+        return sh;
+      }
+
+      function createProgram(vsSrc, fsSrc) {
+        const prog = gl.createProgram();
+        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(prog) || "Program link error");
+        }
+        return prog;
+      }
+
+      function createFBO(w, h) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        const fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        return { fbo, tex, w, h };
+      }
+
+      const quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1, 1, -1, -1, 1,
+        -1, 1, 1, -1, 1, 1,
+      ]), gl.STATIC_DRAW);
+
+      const VERT_SRC = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      // Pass 1: High-Detail Minimalist 3D Raymarching + Real Mirror Floor + Aurora + 8-Tier Tree + 8 Gifts + 3-Reindeer Sleigh
+      const SCENE_FRAG_SRC = `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec2 uCamAngle;
+        uniform float uCamDist;
+        uniform float uTheme;
+
+        const float PI = 3.14159265;
+        const float TAU = 6.28318530;
+
+        mat2 rot2(float a) {
+          float c = cos(a), s = sin(a);
+          return mat2(c, -s, s, c);
+        }
+
+        float sdBox(vec3 p, vec3 b) {
+          vec3 q = abs(p) - b;
+          return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+        }
+
+        float sdEllipsoid(vec3 p, vec3 r) {
+          float k0 = length(p / r);
+          float k1 = length(p / (r * r));
+          return k0 * (k0 - 1.0) / max(0.0001, k1);
+        }
+
+        float sdCapsule(vec3 p, vec3 a, vec3 b, float r) {
+          vec3 pa = p - a, ba = b - a;
+          float h = clamp(dot(pa, ba) / max(0.0001, dot(ba, ba)), 0.0, 1.0);
+          return length(pa - ba * h) - r;
+        }
+
+        float sdTorus(vec3 p, vec2 t) {
+          vec2 q = vec2(length(p.xz) - t.x, p.y);
+          return length(q) - t.y;
+        }
+
+        float sdRoundCone(vec3 p, vec3 a, vec3 b, float r1, float r2) {
+          vec3 ba = b - a;
+          float l2 = dot(ba, ba);
+          float rr = r1 - r2;
+          float a2 = l2 - rr * rr;
+          float il2 = 1.0 / max(0.0001, l2);
+          vec3 pa = p - a;
+          float y = dot(pa, ba);
+          float z = y - l2;
+          vec3 x2v = pa * l2 - ba * y;
+          float x2 = dot(x2v, x2v);
+          float y2 = y * y * l2;
+          float z2 = z * z * l2;
+          float k = sign(rr) * rr * rr * x2;
+          if (sign(z) * a2 * z2 > k) return sqrt(x2 + z2) * il2 - r2;
+          if (sign(y) * a2 * y2 < k) return sqrt(x2 + y2) * il2 - r1;
+          return (sqrt(x2 * a2 * il2) + y * rr) * il2 - r1;
+        }
+
+        float sdConeBounded(vec3 p, float h, float r1, float r2) {
+          float qx = length(p.xz);
+          float qy = p.y;
+          vec2 k1 = vec2(r2, h);
+          vec2 k2 = vec2(r2 - r1, 2.0 * h);
+          vec2 ca = vec2(qx - min(qx, (qy < 0.0) ? r1 : r2), abs(qy) - h);
+          vec2 cb = vec2(qx, qy) - k1 + k2 * clamp(dot(k1 - vec2(qx, qy), k2) / dot(k2, k2), 0.0, 1.0);
+          float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+          return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+        }
+
+        float smin(float a, float b, float k) {
+          float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+          return mix(b, a, h) - k * h * (1.0 - h);
+        }
+
+        vec2 opU(vec2 a, vec2 b) {
+          return (a.x < b.x) ? a : b;
+        }
+
+        float backEase(float x) {
+          float c1 = 1.70158;
+          float c3 = c1 + 1.0;
+          float xm = clamp(x, 0.0, 1.0) - 1.0;
+          return 1.0 + c3 * xm * xm * xm + c1 * xm * xm;
+        }
+
+        float getBuildHeight() {
+          return smoothstep(2.0, 6.0, uTime) * 3.22;
+        }
+
+        float getRippleWave(float r) {
+          if (uTime < 1.02) return 0.0;
+          float age = uTime - 1.02;
+          float front = age * 2.55;
+          float env = exp(-age * 0.62) * exp(-abs(r - front * 0.55) * 0.90) * smoothstep(0.0, 0.14, age);
+          float primary = sin(r * 13.5 - age * 11.5);
+          float secondary = 0.35 * sin(r * 24.0 - age * 16.0);
+          return (primary + secondary) * env;
+        }
+
+        // Material IDs:
+        // 1.0  = reflective water/ice stage floor with ripples
+        // 2.0  = crystal waterdrop, crown splash & Worthington jet
+        // 3.0  = tree trunk
+        // 3.5  = frosted snow mound base
+        // 4.0  = 8-tier tree pine foliage
+        // 5.0  = champagne-gold helical garland
+        // 5.5  = micro fairy bead strand
+        // 6.0..6.35 = glossy baubles
+        // 7.0  = ornate 8-point Bethlehem Star & halo
+        // 8.0..8.65 = 8 wrapped gift boxes
+        // 8.75 = gift ribbons & sculpted double-loop bows
+        // 9.0  = crimson sleigh hull & scrolled prow
+        // 9.5  = golden sleigh trim, runners, struts & reins
+        // 9.8  = glowing sleigh bow lantern
+        // 10.0 = Santa red coat & hat, 10.5 = beard/trim/face, 10.8 = toy sack
+        // 11.0 = reindeer coat, 11.5 = multi-branched antlers, 11.9 = Rudolph nose
+
+        vec2 mapWaterIntro(vec3 p) {
+          vec2 res = vec2(100.0, 2.0);
+
+          // Falling crystal teardrop + 2 tiny trailing micro-droplets (t = 0.0 .. 1.12)
+          if (uTime <= 1.12) {
+            float prog = clamp(uTime / 1.05, 0.0, 1.0);
+            float dropY = mix(3.60, 0.02, pow(prog, 1.85));
+            vec3 dp = p - vec3(0.0, dropY, 0.0);
+            float stretch = 1.0 + prog * 0.38;
+            float dDrop = sdRoundCone(dp, vec3(0.0, -0.04, 0.0), vec3(0.0, 0.32 * stretch, 0.0), 0.16, 0.014);
+            float dTrail1 = length(dp - vec3(0.0, 0.44 * stretch, 0.0)) - 0.045;
+            float dTrail2 = length(dp - vec3(0.0, 0.58 * stretch, 0.0)) - 0.025;
+            res = opU(res, vec2(min(dDrop, min(dTrail1, dTrail2)), 2.0));
+          }
+
+          // Splash crown ring, Worthington rebound water jet & 12 arcing droplets (t = 1.03 .. 2.45)
+          if (uTime >= 1.03 && uTime <= 2.45) {
+            float age = uTime - 1.03;
+            float u = age / 1.25;
+            if (u < 1.2) {
+              // Expanding liquid splash crown rim
+              float rCrown = 0.12 + u * 0.72;
+              float hCrown = max(0.02, 0.24 * sin(min(u, 1.0) * PI));
+              float ang = atan(p.z, p.x);
+              float crownTooth = 0.035 * sin(ang * 12.0);
+              float dCrown = sdTorus(p - vec3(0.0, hCrown + crownTooth, 0.0), vec2(rCrown, 0.035 * max(0.2, 1.0 - u)));
+              res = opU(res, vec2(dCrown, 2.0));
+
+              // Central Worthington rebound water jet
+              float jetH = max(0.02, 0.78 * sin(min(u * 1.15, 1.0) * PI));
+              float dJet = sdRoundCone(p, vec3(0.0, 0.0, 0.0), vec3(0.0, jetH, 0.0), 0.11, 0.032);
+              float dJetTip = length(p - vec3(0.0, jetH + 0.06, 0.0)) - 0.048 * max(0.0, 1.0 - u * 0.8);
+              res = opU(res, vec2(min(dJet, dJetTip), 2.0));
+
+              // 12 polar-repeated arcing splash droplets
+              float sector = floor(mod(ang + TAU, TAU) / (TAU / 12.0) + 0.5) * (TAU / 12.0);
+              float rSplash = 0.14 + u * 1.60;
+              float ySplash = max(0.03, 1.22 * u - 1.10 * u * u);
+              vec3 spPos = vec3(cos(sector) * rSplash, ySplash, sin(sector) * rSplash);
+              float rad = 0.068 * max(0.0, 1.0 - u * 0.85);
+              if (rad > 0.005) {
+                res = opU(res, vec2(length(p - spPos) - rad, 2.0));
+              }
+            }
+          }
+          return res;
+        }
+
+        vec2 mapTree(vec3 p, float buildH) {
+          if (buildH <= 0.01) return vec2(100.0, 4.0);
+          float dBound = sdBox(p - vec3(0.0, 1.60, 0.0), vec3(1.38, 1.85, 1.38));
+          if (dBound > 0.35) return vec2(dBound, 4.0);
+
+          vec2 res = vec2(100.0, 4.0);
+
+          // Frosted snow mound base emerging first
+          float moundGrow = smoothstep(0.05, 0.45, buildH);
+          if (moundGrow > 0.01) {
+            float dMound = sdEllipsoid(p - vec3(0.0, 0.01, 0.0), vec3(0.88 * moundGrow, 0.11 * moundGrow, 0.88 * moundGrow));
+            res = opU(res, vec2(max(dMound, -p.y), 3.5));
+          }
+
+          // Tree trunk rising
+          float trunkH = min(0.56, buildH);
+          if (trunkH > 0.02) {
+            float dTrunk = sdCapsule(p, vec3(0.0, 0.02, 0.0), vec3(0.0, trunkH, 0.0), 0.12);
+            res = opU(res, vec2(dTrunk, 3.0));
+          }
+
+          // 8 Sculpted 3D Pine Tiers with dual-frequency bough fluting & fine needles
+          float dFoliage = 100.0;
+          float ang = atan(p.z, p.x);
+          for (int i = 0; i < 8; i++) {
+            float fi = float(i);
+            float tierBase = 0.30 + fi * 0.30;
+            float tierGrow = smoothstep(tierBase - 0.14, tierBase + 0.32, buildH);
+            if (tierGrow > 0.005) {
+              float cy = 0.56 + fi * 0.30;
+              float h = (0.31 - fi * 0.016) * tierGrow;
+              float rBase = (1.12 - fi * 0.115) * tierGrow;
+              float rTop = (0.15 - fi * 0.012) * tierGrow;
+              vec3 q = p - vec3(0.0, cy, 0.0);
+              float flute1 = 0.075 * (1.0 - fi * 0.07) * tierGrow * sin(ang * 9.0 + fi * 1.4 + q.y * 2.4);
+              float flute2 = 0.028 * (1.0 - fi * 0.07) * tierGrow * cos(ang * 18.0 - fi * 0.9);
+              float needle = 0.012 * sin(p.x * 28.0) * cos(p.z * 28.0) * sin(p.y * 24.0);
+              float dc = sdConeBounded(q, h, rBase + flute1 + flute2, rTop) + needle;
+              dc = max(dc, p.y - buildH);
+              dFoliage = min(dFoliage, dc);
+            }
+          }
+          res = opU(res, vec2(dFoliage, 4.0));
+
+          // Primary champagne-gold helical garland
+          if (buildH > 0.45 && p.y > 0.38 && p.y < min(2.74, buildH)) {
+            float hNorm = clamp((p.y - 0.38) / 2.36, 0.0, 1.0);
+            float rCone = mix(1.08, 0.17, hNorm) + 0.032;
+            float turnY = p.y * 11.2 - ang;
+            float modTurn = mod(turnY + PI, TAU) - PI;
+            float dGar = length(vec2(length(p.xz) - rCone, modTurn * 0.085)) - 0.026;
+            dGar = max(dGar, p.y - buildH);
+            res = opU(res, vec2(dGar, 5.0));
+
+            // Secondary counter-offset bead strand
+            float turn2 = p.y * 11.2 - ang + PI;
+            float mod2 = mod(turn2 + PI, TAU) - PI;
+            float beadPulse = 0.016 + 0.008 * sin(ang * 14.0 + uTime * 4.0);
+            float dBead = length(vec2(length(p.xz) - (rCone - 0.01), mod2 * 0.085)) - beadPulse;
+            dBead = max(dBead, p.y - buildH);
+            res = opU(res, vec2(dBead, 5.5));
+          }
+
+          // Staggered glossy 3D glass baubles appearing row-by-row
+          if (buildH > 0.56 && p.y > 0.44 && p.y < min(2.68, buildH + 0.08)) {
+            float rowStep = 0.31;
+            float rowId = floor((p.y - 0.44) / rowStep);
+            float rowY = 0.60 + rowId * rowStep;
+            float bGrow = smoothstep(rowY - 0.12, rowY + 0.18, buildH);
+            if (bGrow > 0.02) {
+              float hN = clamp((rowY - 0.38) / 2.36, 0.0, 1.0);
+              float rRow = mix(1.02, 0.21, hN);
+              float count = max(4.0, floor(10.0 - rowId * 0.95));
+              float sectorAng = TAU / count;
+              float aShift = mod(ang + rowId * 0.78 + TAU, TAU);
+              float secId = floor(aShift / sectorAng);
+              float cAng = (secId + 0.5) * sectorAng - rowId * 0.78;
+              vec3 bPos = vec3(cos(cAng) * rRow, rowY + 0.03 * sin(secId * 3.1), sin(cAng) * rRow);
+              float dBauble = length(p - bPos) - 0.068 * bGrow;
+              res = opU(res, vec2(dBauble, 6.0 + mod(secId + rowId * 2.0, 4.0) * 0.1));
+            }
+          }
+
+          // Ornate 8-Point Bethlehem Star Topper + Rotating Halo Ring (t >= 5.65)
+          float starScale = smoothstep(5.65, 6.45, uTime);
+          if (starScale > 0.01) {
+            vec3 sp = (p - vec3(0.0, 3.04, 0.0)) / starScale;
+            sp.xz = rot2(uTime * 0.85) * sp.xz;
+            float sV = sdRoundCone(vec3(sp.x, abs(sp.y), sp.z), vec3(0.0, 0.0, 0.0), vec3(0.0, 0.24, 0.0), 0.045, 0.008);
+            float sH = sdRoundCone(vec3(abs(sp.x), sp.y, sp.z), vec3(0.0, 0.0, 0.0), vec3(0.20, 0.0, 0.0), 0.040, 0.008);
+            vec3 spD = sp;
+            spD.xy = rot2(0.785) * spD.xy;
+            float sD1 = sdRoundCone(vec3(spD.x, abs(spD.y), spD.z), vec3(0.0, 0.0, 0.0), vec3(0.0, 0.14, 0.0), 0.028, 0.006);
+            float sD2 = sdRoundCone(vec3(abs(spD.x), spD.y, spD.z), vec3(0.0, 0.0, 0.0), vec3(0.14, 0.0, 0.0), 0.028, 0.006);
+            vec3 hp = sp;
+            hp.yz = rot2(PI * 0.5) * hp.yz;
+            float dHalo = sdTorus(hp, vec2(0.25, 0.012));
+            float dStar = min(min(sV, sH), min(min(sD1, sD2), dHalo)) * starScale;
+            res = opU(res, vec2(dStar, 7.0));
+          }
+
+          return res;
+        }
+
+        // 8 Detailed 3D Wrapped Presents (beveled lids, satin ribbons, sculpted double-loop bows + stacked mini-gift)
+        vec2 mapPresents(vec3 p) {
+          if (uTime < 6.38) return vec2(100.0, 8.0);
+          float dRing = length(p.xz);
+          if (dRing < 0.74 || dRing > 1.98 || p.y > 0.78) return vec2(100.0, 8.0);
+
+          vec2 res = vec2(100.0, 8.0);
+          for (int i = 0; i < 8; i++) {
+            float fi = float(i);
+            float tStart = 6.40 + fi * 0.20;
+            float rawP = clamp((uTime - tStart) / 0.55, 0.0, 1.0);
+            if (rawP > 0.005) {
+              float sc = backEase(rawP);
+              float gAng = fi * (TAU / 8.0) + 0.22;
+              float gRad = 1.28 + 0.12 * sin(fi * 2.7);
+              vec3 gPos = vec3(cos(gAng) * gRad, 0.0, sin(gAng) * gRad);
+              vec3 gp = p - gPos;
+              gp.xz = rot2(-gAng + 0.35) * gp.xz;
+
+              vec3 halfSz = vec3(0.17 + 0.025 * mod(fi, 2.0), 0.14 + 0.028 * mod(fi + 1.0, 3.0), 0.16) * sc;
+              gp.y -= halfSz.y;
+              float dBox = sdBox(gp, halfSz) - 0.010 * sc;
+              // Overhanging beveled box lid
+              float dLid = sdBox(gp - vec3(0.0, halfSz.y - 0.018 * sc, 0.0), vec3(halfSz.x + 0.012 * sc, 0.026 * sc, halfSz.z + 0.012 * sc)) - 0.006 * sc;
+              dBox = min(dBox, dLid);
+
+              // Raised satin ribbon crossbands & double-loop bow
+              float dRibX = sdBox(gp, vec3(0.030 * sc, halfSz.y + 0.014 * sc, halfSz.z + 0.016 * sc));
+              float dRibZ = sdBox(gp, vec3(halfSz.x + 0.016 * sc, halfSz.y + 0.014 * sc, 0.030 * sc));
+              vec3 bp = gp - vec3(0.0, halfSz.y + 0.024 * sc, 0.0);
+              float dLoopL = sdEllipsoid(bp - vec3(-0.045 * sc, 0.018 * sc, 0.0), vec3(0.048, 0.026, 0.024) * sc);
+              float dLoopR = sdEllipsoid(bp - vec3(0.045 * sc, 0.018 * sc, 0.0), vec3(0.048, 0.026, 0.024) * sc);
+              float dKnot = length(bp) - 0.024 * sc;
+              float dRib = min(min(dRibX, dRibZ), min(min(dLoopL, dLoopR), dKnot));
+
+              res = opU(res, vec2(dBox, 8.0 + mod(fi, 6.0) * 0.1));
+              res = opU(res, vec2(dRib, 8.75));
+
+              // Cute mini gift box stacked atop present #0
+              if (i == 0) {
+                vec3 mp = gp - vec3(0.0, halfSz.y + 0.08 * sc, 0.0);
+                mp.xz = rot2(0.45) * mp.xz;
+                float dMini = sdBox(mp, vec3(0.09, 0.07, 0.09) * sc) - 0.008 * sc;
+                float dMiniRib = min(
+                  sdBox(mp, vec3(0.02 * sc, 0.075 * sc, 0.095 * sc)),
+                  sdBox(mp, vec3(0.095 * sc, 0.075 * sc, 0.02 * sc))
+                );
+                res = opU(res, vec2(dMini, 8.3));
+                res = opU(res, vec2(dMiniRib, 8.75));
+              }
+            }
+          }
+          return res;
+        }
+
+        // Orbiting 3D Santa's Sleigh & 3-Reindeer Team — spirals down from sky after tree completion (t >= 6.6)
+        vec3 getSantaPosAt(float tSec) {
+          float flyAge = max(0.0, tSec - 6.60);
+          float descendP = smoothstep(6.60, 9.40, tSec);
+          float sAng = flyAge * 0.70 - 0.55;
+          float rOrbit = mix(1.25, 2.16, descendP);
+          float ySky = mix(5.25, 1.82, descendP);
+          float yBob = 0.16 * sin(sAng * 2.0) * descendP;
+          return vec3(cos(sAng) * rOrbit, ySky + yBob, sin(sAng) * rOrbit);
+        }
+
+        vec3 getSantaOrigin() {
+          return getSantaPosAt(uTime);
+        }
+
+        vec2 mapSantaSleigh(vec3 p) {
+          if (uTime < 6.55) return vec2(100.0, 9.0);
+          float flyAge = uTime - 6.60;
+          float descendP = smoothstep(6.60, 9.40, uTime);
+          float sAng = flyAge * 0.70 - 0.55;
+          vec3 sOrigin = getSantaOrigin();
+          if (length(p - sOrigin) > 1.75) return vec2(length(p - sOrigin) - 1.45, 9.0);
+
+          vec3 q = p - sOrigin;
+          vec2 radDir = vec2(cos(sAng), sin(sAng));
+          vec2 fwdDir = vec2(-sin(sAng), cos(sAng));
+          vec3 sp = vec3(dot(q.xz, fwdDir), q.y, dot(q.xz, radDir));
+          float divePitch = (1.0 - descendP) * smoothstep(6.60, 7.05, uTime) * 0.42;
+          sp.yz = rot2(-0.15) * sp.yz; // inward banking
+          sp.xy = rot2(-divePitch) * sp.xy; // nose-down sky-descent dive pitch
+
+          vec2 res = vec2(100.0, 9.0);
+
+          // Ornate crimson sleigh hull, scrolled prow & high backrest
+          float dHull = sdBox(sp - vec3(-0.24, 0.02, 0.0), vec3(0.28, 0.095, 0.16)) - 0.022;
+          float dBack = sdBox(sp - vec3(-0.48, 0.15, 0.0), vec3(0.045, 0.14, 0.16)) - 0.018;
+          float dProw = sdCapsule(sp, vec3(0.02, 0.03, 0.0), vec3(0.14, 0.17, 0.0), 0.13);
+          res = opU(res, vec2(min(min(dHull, dBack), dProw), 9.0));
+
+          // Golden sleigh upper trim rail, curved runners & struts
+          float dTrimL = sdCapsule(sp, vec3(-0.48, 0.12, -0.16), vec3(0.10, 0.13, -0.16), 0.015);
+          float dTrimR = sdCapsule(sp, vec3(-0.48, 0.12, 0.16), vec3(0.10, 0.13, 0.16), 0.015);
+          float dRunL = sdCapsule(sp, vec3(-0.52, -0.11, -0.14), vec3(0.16, -0.11, -0.14), 0.019);
+          float dRunR = sdCapsule(sp, vec3(-0.52, -0.11, 0.14), vec3(0.16, -0.11, 0.14), 0.019);
+          float dCurlL = sdCapsule(sp, vec3(0.16, -0.11, -0.14), vec3(0.24, 0.03, -0.14), 0.019);
+          float dCurlR = sdCapsule(sp, vec3(0.16, -0.11, 0.14), vec3(0.24, 0.03, 0.14), 0.019);
+          float dStrut = min(
+            min(sdCapsule(sp, vec3(-0.36, -0.10, -0.14), vec3(-0.36, 0.0, -0.14), 0.012),
+                sdCapsule(sp, vec3(-0.36, -0.10, 0.14), vec3(-0.36, 0.0, 0.14), 0.012)),
+            min(sdCapsule(sp, vec3(-0.02, -0.10, -0.14), vec3(-0.02, 0.0, -0.14), 0.012),
+                sdCapsule(sp, vec3(-0.02, -0.10, 0.14), vec3(-0.02, 0.0, 0.14), 0.012))
+          );
+          res = opU(res, vec2(min(min(min(dTrimL, dTrimR), dStrut), min(min(dRunL, dRunR), min(dCurlL, dCurlR))), 9.5));
+
+          // Glowing golden bow lantern on sleigh front
+          float dLantern = length(sp - vec3(0.20, 0.21, 0.0)) - 0.036;
+          res = opU(res, vec2(dLantern, 9.8));
+
+          // Overflowing toy sack
+          float dSack = sdEllipsoid(sp - vec3(-0.36, 0.18, 0.0), vec3(0.13, 0.15, 0.13));
+          res = opU(res, vec2(dSack, 10.8));
+
+          // Santa Claus (red coat, hat, beard, pom-pom)
+          float dSantaBody = sdEllipsoid(sp - vec3(-0.14, 0.18, 0.0), vec3(0.11, 0.13, 0.115));
+          float dSantaHead = length(sp - vec3(-0.12, 0.33, 0.0)) - 0.070;
+          float dBeard = sdEllipsoid(sp - vec3(-0.06, 0.285, 0.0), vec3(0.052, 0.062, 0.060));
+          float dHat = sdRoundCone(sp, vec3(-0.12, 0.37, 0.0), vec3(-0.24, 0.48, 0.0), 0.068, 0.014);
+          float dPom = length(sp - vec3(-0.24, 0.49, 0.0)) - 0.026;
+          res = opU(res, vec2(min(dSantaBody, dHat), 10.0));
+          res = opU(res, vec2(min(min(dSantaHead, dBeard), dPom), 10.5));
+
+          // Glowing golden reins from sleigh to lead team
+          float dReinL = sdCapsule(sp, vec3(0.06, 0.15, -0.09), vec3(0.96, 0.12, -0.02), 0.010);
+          float dReinR = sdCapsule(sp, vec3(0.06, 0.15, 0.09), vec3(0.96, 0.12, 0.02), 0.010);
+          res = opU(res, vec2(min(dReinL, dReinR), 9.5));
+
+          // 3 Prancing Reindeer (2 side-by-side at x=+0.54, plus lead Rudolph at x=+1.04)
+          for (int r = 0; r < 3; r++) {
+            vec3 rOff = (r == 0) ? vec3(0.54, 0.05, -0.14)
+                      : (r == 1 ? vec3(0.54, 0.05, 0.14) : vec3(1.04, 0.08, 0.0));
+            float phase = float(r) * 1.15;
+            float gallop = 0.05 * sin(uTime * 7.8 + phase);
+            vec3 rp = sp - rOff - vec3(0.0, gallop, 0.0);
+
+            float dTorso = sdCapsule(rp, vec3(-0.12, 0.0, 0.0), vec3(0.11, 0.02, 0.0), 0.058);
+            float dNeck = sdCapsule(rp, vec3(0.09, 0.03, 0.0), vec3(0.16, 0.15, 0.0), 0.038);
+            float dHead = sdEllipsoid(rp - vec3(0.20, 0.17, 0.0), vec3(0.075, 0.044, 0.040));
+
+            // Multi-branched 3D Antlers (main beam + forward tine)
+            float dAntL = min(
+              sdCapsule(rp, vec3(0.15, 0.20, -0.02), vec3(0.10, 0.33, -0.08), 0.012),
+              sdCapsule(rp, vec3(0.12, 0.26, -0.05), vec3(0.19, 0.31, -0.07), 0.010)
+            );
+            float dAntR = min(
+              sdCapsule(rp, vec3(0.15, 0.20, 0.02), vec3(0.10, 0.33, 0.08), 0.012),
+              sdCapsule(rp, vec3(0.12, 0.26, 0.05), vec3(0.19, 0.31, 0.07), 0.010)
+            );
+
+            // Animated prancing legs
+            float legSwing = 0.065 * sin(uTime * 7.8 + phase);
+            float dLegFL = sdCapsule(rp, vec3(0.08, -0.03, -0.025), vec3(0.13 + legSwing, -0.14, -0.025), 0.018);
+            float dLegFR = sdCapsule(rp, vec3(0.08, -0.03, 0.025), vec3(0.11 - legSwing * 0.7, -0.14, 0.025), 0.018);
+            float dLegBL = sdCapsule(rp, vec3(-0.09, -0.03, -0.025), vec3(-0.14 - legSwing, -0.14, -0.025), 0.018);
+            float dLegBR = sdCapsule(rp, vec3(-0.09, -0.03, 0.025), vec3(-0.12 + legSwing * 0.7, -0.14, 0.025), 0.018);
+            float dLegs = min(min(dLegFL, dLegFR), min(dLegBL, dLegBR));
+
+            res = opU(res, vec2(min(min(dTorso, dNeck), min(dHead, dLegs)), 11.0));
+            res = opU(res, vec2(min(dAntL, dAntR), 11.5));
+
+            if (r == 2) {
+              float dNose = length(rp - vec3(0.28, 0.168, 0.0)) - 0.034;
+              res = opU(res, vec2(dNose, 11.9));
+            }
+          }
+
+          return res;
+        }
+
+        // Objects-only SDF (used for fast real mirror reflection pass!)
+        vec2 mapObjects(vec3 p, float buildH) {
+          vec2 res = mapWaterIntro(p);
+          res = opU(res, mapTree(p, buildH));
+          res = opU(res, mapPresents(p));
+          res = opU(res, mapSantaSleigh(p));
+          return res;
+        }
+
+        vec2 mapScene(vec3 p) {
+          float rFloor = length(p.xz);
+          float ripple = getRippleWave(rFloor);
+          float dFloor = p.y - ripple * 0.042;
+          vec2 res = vec2(dFloor, 1.0);
+          res = opU(res, mapObjects(p, getBuildHeight()));
+          return res;
+        }
+
+        vec3 calcNormal(vec3 p) {
+          vec2 e = vec2(0.005, 0.0);
+          return normalize(vec3(
+            mapScene(p + e.xyy).x - mapScene(p - e.xyy).x,
+            mapScene(p + e.yxy).x - mapScene(p - e.yxy).x,
+            mapScene(p + e.yyx).x - mapScene(p - e.yyx).x
+          ));
+        }
+
+        float calcAO(vec3 p, vec3 n) {
+          float occ = 0.0;
+          float sca = 1.0;
+          for (int i = 0; i < 4; i++) {
+            float h = 0.04 + 0.11 * float(i);
+            float d = mapScene(p + h * n).x;
+            occ += (h - d) * sca;
+            sca *= 0.65;
+          }
+          return clamp(1.0 - 2.0 * occ, 0.22, 1.0);
+        }
+
+        vec3 getAlbedo(float matId, vec3 p, vec3 n) {
+          if (matId < 1.5) return vec3(0.018, 0.028, 0.055);
+          if (matId < 2.5) return vec3(0.45, 0.90, 1.18);
+          if (matId < 3.2) return vec3(0.28, 0.16, 0.09);
+          if (matId < 3.8) return vec3(0.86, 0.92, 0.98); // Frosted snow mound
+          if (matId < 4.5) {
+            vec3 basePine = vec3(0.10, 0.52, 0.25);
+            if (uTheme > 1.5) basePine = vec3(0.22, 0.68, 0.94);
+            else if (uTheme > 0.5) {
+              float g = 0.5 + 0.5 * sin(p.y * 3.4 + p.x * 2.5 + uTime * 0.7);
+              basePine = mix(vec3(0.20, 0.80, 0.94), vec3(0.78, 0.30, 0.98), g);
+            }
+            // Delicate snow-dusted pine tips ONLY on outermost upward bough edges
+            float rNorm = clamp(length(p.xz) / max(0.2, 1.15 - (p.y - 0.35) * 0.38), 0.0, 1.0);
+            float frost = smoothstep(0.56, 0.86, n.y) * smoothstep(0.84, 0.98, rNorm);
+            return mix(basePine, vec3(0.88, 0.94, 1.0), frost * 0.55);
+          }
+          if (matId < 5.3) return vec3(1.08, 0.84, 0.28); // Gold garland
+          if (matId < 5.8) return vec3(0.85, 1.15, 1.25); // Micro bead strand
+          if (matId < 6.8) {
+            float idx = fract(matId) * 10.0;
+            if (uTheme > 0.5 && uTheme < 1.5) {
+              if (idx < 1.5) return vec3(1.18, 0.28, 0.90);
+              if (idx < 2.5) return vec3(0.28, 1.00, 1.18);
+              return vec3(1.18, 0.88, 0.30);
+            }
+            if (idx < 1.5) return vec3(1.00, 0.16, 0.16);
+            if (idx < 2.5) return vec3(1.02, 0.80, 0.18);
+            if (idx < 3.5) return vec3(0.24, 0.74, 1.08);
+            return vec3(1.00, 0.48, 0.14);
+          }
+          if (matId < 7.5) return vec3(1.55, 1.30, 0.58); // Bethlehem Star
+          if (matId < 8.65) {
+            float sub = fract(matId) * 10.0;
+            vec3 baseBox;
+            if (sub < 0.5) baseBox = vec3(0.84, 0.14, 0.18);
+            else if (sub < 1.5) baseBox = vec3(0.14, 0.58, 0.28);
+            else if (sub < 2.5) baseBox = vec3(0.20, 0.46, 0.90);
+            else if (sub < 3.5) baseBox = vec3(0.92, 0.86, 0.76);
+            else if (sub < 4.5) baseBox = vec3(0.92, 0.64, 0.16);
+            else baseBox = vec3(0.70, 0.22, 0.80);
+            // Subtle wrapping paper motif (dots / diagonal stripes)
+            float motif = step(0.55, sin((p.x + p.z) * 28.0) * sin(p.y * 28.0));
+            return mix(baseBox, baseBox * 1.25 + vec3(0.08), motif * 0.35);
+          }
+          if (matId < 8.88) return vec3(1.02, 0.82, 0.30); // Gift ribbons & bows
+          if (matId < 9.35) return vec3(0.90, 0.12, 0.16); // Sleigh crimson hull
+          if (matId < 9.65) return vec3(1.06, 0.84, 0.28); // Sleigh gold trim & runners
+          if (matId < 9.90) return vec3(1.65, 1.25, 0.45); // Bow lantern
+          if (matId < 10.3) return vec3(0.94, 0.14, 0.16); // Santa coat/hat
+          if (matId < 10.7) return vec3(0.96, 0.94, 0.92); // Santa beard/trim
+          if (matId < 10.95) return vec3(0.58, 0.36, 0.18); // Toy sack
+          if (matId < 11.3) return vec3(0.64, 0.40, 0.20); // Reindeer coat
+          if (matId < 11.7) return vec3(0.90, 0.78, 0.58); // Antlers
+          return vec3(1.8, 0.16, 0.16); // Rudolph red nose
+        }
+
+        // Minimalist sky with soft flowing aurora borealis
+        vec3 evalMinimalistSky(vec3 rd) {
+          float h = clamp(rd.y, 0.0, 1.0);
+          vec3 sky = mix(vec3(0.008, 0.010, 0.022), vec3(0.014, 0.022, 0.048), smoothstep(0.0, 0.45, h));
+          if (rd.y > 0.02) {
+            float az = atan(rd.z, rd.x);
+            float wave1 = sin(az * 3.0 + uTime * 0.24 + rd.y * 4.0);
+            float wave2 = cos(az * 5.0 - uTime * 0.18 + rd.y * 6.0);
+            float band = smoothstep(0.05, 0.28, rd.y) * smoothstep(0.68, 0.18, rd.y);
+            float curtain = pow(max(0.0, 0.5 + 0.5 * (wave1 * 0.65 + wave2 * 0.35)), 2.2) * band;
+            vec3 aurA = (uTheme > 0.5 && uTheme < 1.5) ? vec3(0.18, 0.65, 0.95) : vec3(0.10, 0.72, 0.48);
+            vec3 aurB = (uTheme > 0.5 && uTheme < 1.5) ? vec3(0.72, 0.24, 0.95) : vec3(0.24, 0.52, 0.95);
+            vec3 aurCol = mix(aurA, aurB, 0.5 + 0.5 * sin(az * 2.0 + uTime * 0.15));
+            sky += aurCol * curtain * 0.58;
+          }
+          return sky;
+        }
+
+        // Fast 26-step mirror reflection trace for the dark ice/water floor
+        vec3 traceMirrorReflection(vec3 roRefl, vec3 rdRefl, float buildH) {
+          float rt = 0.06;
+          float rMat = -1.0;
+          for (int i = 0; i < 26; i++) {
+            vec3 rp = roRefl + rdRefl * rt;
+            vec2 hit = mapObjects(rp, buildH);
+            if (hit.x < 0.014) {
+              rMat = hit.y;
+              break;
+            }
+            rt += hit.x * 0.92;
+            if (rt > 8.5) break;
+          }
+          if (rMat < 0.0) return evalMinimalistSky(rdRefl) * 0.55;
+          vec3 rp = roRefl + rdRefl * rt;
+          vec3 alb = getAlbedo(rMat, rp, vec3(0.0, 1.0, 0.0));
+          float glow = (rMat > 6.8 && rMat < 7.5) ? 1.3 : ((rMat > 4.8 && rMat < 6.8) ? 0.95 : 0.72);
+          return alb * glow * exp(-rt * 0.16);
+        }
+
+        void main() {
+          vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+
+          // Full 360-degree interactive orbit camera
+          float yaw = uCamAngle.x;
+          float pitch = clamp(uCamAngle.y, 0.06, 0.72);
+          vec3 target = vec3(0.0, 1.46, 0.0);
+          vec3 camOffset = vec3(0.0, 0.0, clamp(uCamDist, 3.8, 9.2));
+          camOffset.yz = rot2(pitch) * camOffset.yz;
+          camOffset.xz = rot2(yaw) * camOffset.xz;
+          vec3 ro = target + camOffset;
+
+          vec3 forward = normalize(target - ro);
+          vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
+          vec3 up = cross(right, forward);
+          vec3 rd = normalize(forward * 1.48 + uv.x * right + uv.y * up);
+
+          // Raymarch SDF
+          float t = 0.05;
+          float matId = -1.0;
+          for (int i = 0; i < 88; i++) {
+            vec3 p = ro + rd * t;
+            vec2 hit = mapScene(p);
+            if (hit.x < 0.004) {
+              matId = hit.y;
+              break;
+            }
+            t += hit.x * 0.75;
+            if (t > 16.5) break;
+          }
+
+          vec3 skyCol = evalMinimalistSky(rd);
+          vec3 col = skyCol;
+
+          float buildH = getBuildHeight();
+          float buildActive = (uTime >= 1.98 && uTime <= 6.12) ? 1.0 : 0.0;
+          float starGlowFactor = smoothstep(5.65, 6.50, uTime);
+          vec3 santaPos = getSantaOrigin();
+
+          if (matId > 0.0) {
+            vec3 p = ro + rd * t;
+            vec3 n = calcNormal(p);
+            vec3 albedo = getAlbedo(matId, p, n);
+            float ao = calcAO(p, n);
+
+            if (matId > 11.8 || (matId > 9.7 && matId < 9.95)) {
+              // Rudolph glowing nose or sleigh bow lantern
+              col = albedo * 1.35;
+            } else if (matId > 6.8 && matId < 7.5) {
+              // Bethlehem Star topper
+              col = albedo * (1.35 + 0.3 * sin(uTime * 3.5));
+            } else if (matId > 1.8 && matId < 2.5) {
+              // Crystal waterdrop / splash / Worthington jet
+              float fres = pow(1.0 - max(dot(n, -rd), 0.0), 2.4);
+              vec3 skyDir = normalize(vec3(0.4, 0.9, 0.5));
+              float spec = pow(max(dot(n, normalize(skyDir - rd)), 0.0), 42.0);
+              col = albedo * (0.58 + 0.90 * fres) + vec3(1.25, 1.45, 1.65) * spec;
+            } else {
+              vec3 keyDir = normalize(vec3(0.55, 0.80, 0.65));
+              vec3 rimDir = normalize(vec3(-0.75, 0.45, -0.55));
+              float diffKey = max(dot(n, keyDir), 0.0);
+              float diffRim = max(dot(n, rimDir), 0.0);
+
+              vec3 starL = vec3(0.0, 3.04, 0.0) - p;
+              float dStar = length(starL);
+              float attStar = 3.4 * starGlowFactor / (1.0 + 0.42 * dStar * dStar);
+              float diffStar = max(dot(n, starL / max(0.01, dStar)), 0.0) * attStar;
+
+              vec3 santaL = santaPos - p;
+              float dSanta = length(santaL);
+              float santaActive = smoothstep(6.60, 7.20, uTime);
+              float attSanta = 2.1 * santaActive / (1.0 + 0.55 * dSanta * dSanta);
+              float diffSanta = max(dot(n, santaL / max(0.01, dSanta)), 0.0) * attSanta;
+
+              vec3 keyCol = vec3(0.75, 0.85, 1.05);
+              vec3 rimCol = vec3(0.32, 0.70, 1.18);
+              vec3 starCol = (uTheme > 0.5 && uTheme < 1.5) ? vec3(0.88, 0.55, 1.28) : vec3(1.18, 0.92, 0.45);
+              vec3 santaCol = vec3(1.18, 0.74, 0.35);
+
+              float shininess = (matId > 5.8 && matId < 6.8) ? 52.0 : (matId < 1.5 ? 70.0 : 20.0);
+              float specAmp = (matId > 5.8 && matId < 6.8) ? 1.20 : (matId < 1.5 ? 0.95 : 0.24);
+              vec3 spec = keyCol * pow(max(dot(n, normalize(keyDir - rd)), 0.0), shininess) * specAmp
+                        + starCol * pow(max(dot(n, normalize(starL / max(0.01, dStar) - rd)), 0.0), shininess) * attStar * specAmp;
+
+              vec3 emissive = vec3(0.0);
+              if (matId > 4.8 && matId < 5.8) {
+                emissive = albedo * (0.48 + 0.26 * sin(uTime * 3.2 + p.y * 8.0));
+              } else if (matId > 3.8 && matId < 4.5) {
+                float rim = pow(1.0 - max(dot(n, -rd), 0.0), 2.5);
+                emissive = albedo * (0.18 + 0.28 * rim);
+              } else if (matId > 5.8 && matId < 6.8) {
+                emissive = albedo * 0.54;
+              } else if (matId > 7.8 && matId < 11.8) {
+                float rim2 = pow(1.0 - max(dot(n, -rd), 0.0), 2.6);
+                emissive = albedo * (0.28 + 0.28 * rim2);
+              }
+
+              // Downward star celebration wave (t = 5.9 .. 7.1)
+              if (uTime >= 5.9 && uTime <= 7.2 && matId > 2.8 && matId < 7.0) {
+                float waveY = 3.04 - (uTime - 5.9) * 2.7;
+                emissive += starCol * exp(-abs(p.y - waveY) * 9.0) * 0.85;
+              }
+
+              // Active bottom-to-top construction frontier ring glow
+              if (buildActive > 0.5 && matId > 2.8 && matId < 6.8) {
+                float band = exp(-abs(p.y - buildH) * 16.0);
+                emissive += vec3(0.45, 1.28, 1.50) * band * 1.50;
+              }
+
+              vec3 lit = albedo * (0.16 * ao + (keyCol * diffKey * 0.72 + rimCol * diffRim * 0.45 + starCol * diffStar + santaCol * diffSanta) * ao)
+                       + spec + emissive;
+
+              if (matId < 1.5) {
+                float rFloor = length(p.xz);
+                float fade = smoothstep(4.3, 1.3, rFloor);
+                float rip = getRippleWave(rFloor);
+                vec3 rippleCrest = vec3(0.32, 0.90, 1.32) * max(0.0, rip) * 1.75;
+                vec3 reflCol = vec3(0.0);
+                if (fade > 0.02) {
+                  vec3 rdRefl = normalize(reflect(rd, n));
+                  reflCol = traceMirrorReflection(p + vec3(0.0, 0.02, 0.0), rdRefl, buildH) * 0.58;
+                }
+                col = mix(skyCol, lit * 0.38 + reflCol + rippleCrest, fade);
+              } else {
+                col = lit;
+              }
+            }
+          }
+
+          // Swirling double-helix construction energy sparkles at build frontier
+          if (buildActive > 0.5) {
+            float pNorm = clamp(buildH / 3.0, 0.0, 1.0);
+            float rRing = mix(1.16, 0.22, pNorm);
+            for (int i = 0; i < 10; i++) {
+              float a = float(i) * (TAU / 10.0) + uTime * 3.8;
+              vec3 mp = vec3(cos(a) * rRing, buildH + 0.05 * sin(a * 2.0), sin(a) * rRing);
+              float d = length(cross(mp - ro, rd));
+              vec3 rc = mod(float(i), 2.0) < 0.5 ? vec3(0.42, 1.22, 1.50) : vec3(1.35, 1.05, 0.42);
+              col += rc * exp(-d * d * 210.0) * 0.95;
+            }
+          }
+
+          // Twin-stream sparkling stardust trail behind Santa's sleigh runners along spiral descent
+          if (uTime >= 6.65) {
+            for (int i = 1; i <= 14; i++) {
+              float fi = float(i);
+              float tTrail = uTime - (0.30 + fi * 0.11);
+              if (tTrail > 6.60) {
+                vec3 basePos = getSantaPosAt(tTrail);
+                float side = (mod(fi, 2.0) < 0.5) ? -0.13 : 0.13;
+                vec2 radDirT = normalize(vec2(basePos.x, basePos.z));
+                vec3 tp = vec3(
+                  basePos.x + radDirT.x * side,
+                  basePos.y - 0.10 - fi * 0.010,
+                  basePos.z + radDirT.y * side
+                );
+                float dl = length(cross(tp - ro, rd));
+                float fade = 1.0 - fi / 15.0;
+                vec3 sc = mix(vec3(1.40, 1.05, 0.35), vec3(0.35, 0.98, 1.40), fi / 14.0);
+                col += sc * exp(-dl * dl * 300.0) * fade * 0.78;
+              }
+            }
+          }
+
+          // 24 Multi-depth twinkling 3D winter snow/stardust particles
+          for (int i = 0; i < 24; i++) {
+            float fi = float(i);
+            float ang = fi * 2.39996 + uTime * 0.05;
+            float rad = 2.3 + mod(fi * 1.19, 2.7);
+            float sy = mod(4.3 - uTime * (0.26 + 0.06 * mod(fi, 3.0)) + fi * 0.63, 4.4);
+            vec3 sp = vec3(cos(ang) * rad, sy, sin(ang) * rad);
+            float dl = length(cross(sp - ro, rd));
+            float tw = 0.45 + 0.55 * sin(uTime * 2.6 + fi * 1.7);
+            col += vec3(0.62, 0.85, 1.20) * exp(-dl * dl * 460.0) * tw * 0.85;
+          }
+
+          // ACES-like tone mapping
+          col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+          col = pow(clamp(col, 0.0, 1.0), vec3(0.92));
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const BLUR_FRAG_SRC = `
+        precision mediump float;
+        varying vec2 vUv;
+        uniform sampler2D uTex;
+        uniform vec2 uDir;
+
+        void main() {
+          vec4 sum = texture2D(uTex, vUv) * 0.227027;
+          sum += texture2D(uTex, vUv + uDir * 1.384615) * 0.316216;
+          sum += texture2D(uTex, vUv - uDir * 1.384615) * 0.316216;
+          sum += texture2D(uTex, vUv + uDir * 3.230769) * 0.070270;
+          sum += texture2D(uTex, vUv - uDir * 3.230769) * 0.070270;
+          gl_FragColor = sum;
+        }
+      `;
+
+      const ASCII_FRAG_SRC = `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform sampler2D uScene;
+        uniform sampler2D uBloom;
+        uniform sampler2D uAtlas;
+        uniform vec2 uGrid;
+        uniform vec2 uRes;
+        uniform float uGlyphCount;
+        uniform float uStyle; // 0=Animated ASCII, 1=Neon ASCII, 2=LED Matrix, 3=Pure 3D
+
+        void main() {
+          if (uStyle > 2.5) {
+            vec3 s = texture2D(uScene, vUv).rgb;
+            vec3 b = texture2D(uBloom, vUv).rgb;
+            gl_FragColor = vec4(clamp(s + b * 0.45, 0.0, 1.0), 1.0);
+            return;
+          }
+
+          vec2 cell = floor(vUv * uGrid);
+          vec2 cellUv = (cell + 0.5) / uGrid;
+          vec2 localUv = fract(vUv * uGrid);
+
+          vec3 sceneCol = texture2D(uScene, cellUv).rgb;
+          vec3 bloomCol = texture2D(uBloom, vUv).rgb;
+
+          float lum = dot(sceneCol, vec3(0.299, 0.587, 0.114));
+          float boosted = clamp(pow(lum * 1.55, 0.85), 0.0, 1.0);
+
+          vec3 normCol = sceneCol / max(0.06, max(sceneCol.r, max(sceneCol.g, sceneCol.b)));
+          vec3 glyphTint = mix(sceneCol, normCol * (0.45 + 0.85 * boosted), 0.52);
+
+          vec3 finalCol = vec3(0.0);
+
+          if (uStyle > 1.5) {
+            float d = length(localUv - 0.5);
+            float led = smoothstep(0.44, 0.22, d);
+            finalCol = bloomCol * 0.35 + glyphTint * led * (0.25 + 1.15 * boosted);
+          } else {
+            float idx = floor(boosted * (uGlyphCount - 1.0) + 0.5);
+            idx = clamp(idx, 0.0, uGlyphCount - 1.0);
+            float gx = mix(0.06, 0.94, localUv.x);
+            vec2 atlasUv = vec2((idx + gx) / uGlyphCount, 1.0 - localUv.y);
+            float glyphMask = texture2D(uAtlas, atlasUv).r;
+
+            if (uStyle < 0.5) {
+              vec3 bgGlow = bloomCol * 0.40 + sceneCol * 0.14;
+              finalCol = bgGlow + glyphTint * glyphMask * (0.42 + 1.18 * boosted);
+            } else {
+              float scan = 0.90 + 0.10 * sin(vUv.y * uRes.y * 1.4);
+              vec3 bgGlow = bloomCol * 0.34;
+              finalCol = (bgGlow + glyphTint * glyphMask * (0.46 + 1.25 * boosted)) * scan;
+            }
+          }
+
+          vec2 vig = vUv - 0.5;
+          finalCol *= 1.0 - dot(vig, vig) * 0.28;
+
+          gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      let sceneProg, blurProg, asciiProg;
+      try {
+        sceneProg = createProgram(VERT_SRC, SCENE_FRAG_SRC);
+        blurProg = createProgram(VERT_SRC, BLUR_FRAG_SRC);
+        asciiProg = createProgram(VERT_SRC, ASCII_FRAG_SRC);
+      } catch (err) {
+        showError("Gagal mengompilasi shader WebGL:\n" + err.message);
+        return;
+      }
+
+      function bindQuad(prog) {
+        const loc = gl.getAttribLocation(prog, "aPos");
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      }
+
+      let fboScene = null;
+      let fboBlurH = null;
+      let fboBlurV = null;
+
+      function destroyFBO(f) {
+        if (!f) return;
+        gl.deleteFramebuffer(f.fbo);
+        gl.deleteTexture(f.tex);
+      }
+
+      let dpr = 1;
+      function updateCanvasSize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const vw = Math.max(320, window.innerWidth);
+        const vh = Math.max(240, window.innerHeight);
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+
+        const aspect = vw / vh;
+        const sceneH = 360;
+        const sceneW = Math.min(720, Math.max(300, Math.round(sceneH * aspect)));
+        if (!fboScene || fboScene.w !== sceneW || fboScene.h !== sceneH) {
+          destroyFBO(fboScene);
+          destroyFBO(fboBlurH);
+          destroyFBO(fboBlurV);
+          fboScene = createFBO(sceneW, sceneH);
+          fboBlurH = createFBO(Math.max(140, Math.round(sceneW * 0.5)), Math.max(140, Math.round(sceneH * 0.5)));
+          fboBlurV = createFBO(Math.max(140, Math.round(sceneW * 0.5)), Math.max(140, Math.round(sceneH * 0.5)));
+        }
+      }
+      updateCanvasSize();
+      window.addEventListener("resize", updateCanvasSize);
+
+      const STYLES = ["Animated ASCII", "Neon ASCII", "LED Matrix", "Pure 3D"];
+      const GRIDS = [
+        { label: "280×152", rows: 152 },
+        { label: "320×174", rows: 174 },
+        { label: "200×112", rows: 112 },
+      ];
+      const THEMES = ["Klasik Natal", "Magic Neon", "Es Kristal"];
+
+      let styleIdx = 0;
+      let gridIdx = 0;
+      let themeIdx = 0;
+      let autoOrbit = true;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const initStyle = parseInt(urlParams.get("style"), 10);
+      if (Number.isFinite(initStyle) && initStyle >= 0 && initStyle < STYLES.length) {
+        styleIdx = initStyle;
+      }
+      const fixedTimeParam = parseFloat(urlParams.get("t"));
+      const hasFixedTime = Number.isFinite(fixedTimeParam);
+      const fixedScrollParam = parseFloat(urlParams.get("scroll"));
+      const hasFixedScroll = Number.isFinite(fixedScrollParam);
+      const initYaw = parseFloat(urlParams.get("yaw"));
+      const initPitch = parseFloat(urlParams.get("pitch"));
+
+      let camYaw = Number.isFinite(initYaw) ? initYaw : 0.24;
+      let camPitch = Number.isFinite(initPitch) ? Math.max(0.06, Math.min(0.72, initPitch)) : 0.22;
+      let camDist = 6.90;
+      let smoothScrollP = hasFixedScroll ? Math.max(0, Math.min(1, fixedScrollParam)) : 0.0;
+      let dragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      const btnHeroAudio = document.getElementById("btnHeroAudio");
+      const bgAudio = document.getElementById("bgAudio");
+      const vinylPlayer = document.getElementById("vinylPlayer");
+      const vinylPanel = document.getElementById("vinylPanel");
+      const btnVinylToggle = document.getElementById("btnVinylToggle");
+      const vinylSeek = document.getElementById("vinylSeek");
+      const vinylTrackFill = document.getElementById("vinylTrackFill");
+      const envelopeStage = document.getElementById("envelopeStage");
+      const btnOpenEnvelope = document.getElementById("btnOpenEnvelope");
+      const gachaFlash = document.getElementById("gachaFlash");
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let animPaused = false;
+      let pausedSec = 9.8;
+      let timelineStartMs = performance.now();
+      let vinylOpen = false;
+      let panelExpanded = false;
+      let audioPlaying = false;
+      let previewSpin = false;
+
+      let letterState = "intro";
+      let openTimerA = 0;
+      let openTimerB = 0;
+      let openTimerC = 0;
+
+      function clearOpenTimers() {
+        if (openTimerA) {
+          clearTimeout(openTimerA);
+          openTimerA = 0;
+        }
+        if (openTimerB) {
+          clearTimeout(openTimerB);
+          openTimerB = 0;
+        }
+        if (openTimerC) {
+          clearTimeout(openTimerC);
+          openTimerC = 0;
+        }
+        gachaFlash.classList.remove("is-peak", "is-clearing", "is-instant");
+      }
+
+      function setLetterState(next) {
+        letterState = next;
+        document.documentElement.dataset.letterState = next;
+        const envInteractive = next === "envelope";
+        const envVisible = next === "envelope" || next === "opening";
+        envelopeStage.setAttribute("aria-hidden", envVisible ? "false" : "true");
+        btnOpenEnvelope.tabIndex = envInteractive ? 0 : -1;
+        if (next === "intro" || next === "envelope") {
+          envelopeStage.classList.remove("is-opening", "is-fading");
+        }
+      }
+
+      function syncTrackProgress() {
+        const cur = bgAudio.currentTime || 0;
+        const dur = Number.isFinite(bgAudio.duration) && bgAudio.duration > 0 ? bgAudio.duration : 0;
+        const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+        vinylSeek.value = String(pct);
+        vinylTrackFill.style.setProperty("--vinyl-pct", pct.toFixed(1) + "%");
+      }
+
+      function syncVinylUI() {
+        const spinning = audioPlaying || previewSpin;
+        const expanded = vinylOpen && panelExpanded;
+        vinylPlayer.classList.toggle("is-open", vinylOpen);
+        vinylPlayer.classList.toggle("is-playing", spinning);
+        vinylPlayer.classList.toggle("is-expanded", expanded);
+        vinylPlayer.setAttribute("aria-hidden", vinylOpen ? "false" : "true");
+        vinylPanel.setAttribute("aria-hidden", expanded ? "false" : "true");
+        btnVinylToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        btnHeroAudio.textContent = audioPlaying ? "Jeda Musik" : "Putar Musik";
+        btnHeroAudio.dataset.active = audioPlaying ? "true" : "false";
+        btnHeroAudio.setAttribute("aria-expanded", vinylOpen ? "true" : "false");
+      }
+
+      function startPlayback() {
+        vinylOpen = true;
+        previewSpin = false;
+        syncVinylUI();
+        const playPromise = bgAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            audioPlaying = true;
+            syncVinylUI();
+          }).catch(() => {
+            audioPlaying = false;
+            syncVinylUI();
+          });
+        }
+      }
+
+      function pausePlayback() {
+        bgAudio.pause();
+        audioPlaying = false;
+        previewSpin = false;
+        syncVinylUI();
+      }
+
+      function toggleHeroPlayback() {
+        if (!vinylOpen || !audioPlaying) {
+          startPlayback();
+        } else {
+          pausePlayback();
+        }
+      }
+
+      function toggleVinylPanel() {
+        if (!vinylOpen) return;
+        panelExpanded = !panelExpanded;
+        syncVinylUI();
+      }
+
+      function openEnvelope() {
+        if (letterState !== "envelope") return;
+        clearOpenTimers();
+        setLetterState("opening");
+        envelopeStage.classList.add("is-opening");
+        openTimerA = setTimeout(() => {
+          gachaFlash.classList.add("is-peak");
+        }, 520);
+        openTimerB = setTimeout(() => {
+          setLetterState("open");
+          revealVisibleNow();
+          gachaFlash.classList.remove("is-peak");
+          gachaFlash.classList.add("is-clearing");
+        }, 1120);
+        openTimerC = setTimeout(() => {
+          gachaFlash.classList.remove("is-clearing");
+        }, 2080);
+      }
+
+      if (urlParams.get("open") === "1") {
+        setLetterState("open");
+        if (urlParams.get("music") === "1") {
+          vinylOpen = true;
+        }
+        if (urlParams.get("spin") === "1") {
+          previewSpin = true;
+        }
+        if (urlParams.get("panel") === "1") {
+          panelExpanded = true;
+        }
+        syncVinylUI();
+      } else if (urlParams.get("flash") === "1") {
+        envelopeStage.classList.add("is-instant");
+        gachaFlash.classList.add("is-instant", "is-peak");
+        setLetterState("opening");
+      } else if (urlParams.get("opening") === "1") {
+        envelopeStage.classList.add("is-instant");
+        setLetterState("opening");
+        requestAnimationFrame(() => {
+          envelopeStage.classList.add("is-opening");
+        });
+      } else if (urlParams.get("env") === "1") {
+        envelopeStage.classList.add("is-instant");
+        setLetterState("envelope");
+      } else {
+        setLetterState("intro");
+      }
+
+      btnOpenEnvelope.addEventListener("click", openEnvelope);
+
+      function seekToSec(targetSec, scrollTop) {
+        clearOpenTimers();
+        const now = performance.now();
+        timelineStartMs = now - targetSec * 1000;
+        pausedSec = targetSec;
+        animPaused = false;
+        setLetterState("intro");
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        } else if (window.scrollY > 0) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      }
+
+      function replayIntro(scrollTop) {
+        seekToSec(0, scrollTop);
+      }
+
+      function cycleTheme() {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+      }
+
+      document.getElementById("btnHeroReplay").addEventListener("click", () => replayIntro(false));
+      document.getElementById("btnBackTopReplay").addEventListener("click", () => replayIntro(true));
+      document.getElementById("btnFooterTheme").addEventListener("click", cycleTheme);
+      btnHeroAudio.addEventListener("click", toggleHeroPlayback);
+      btnVinylToggle.addEventListener("click", toggleVinylPanel);
+
+      bgAudio.addEventListener("play", () => {
+        audioPlaying = true;
+        syncVinylUI();
+      });
+
+      bgAudio.addEventListener("pause", () => {
+        audioPlaying = false;
+        syncVinylUI();
+      });
+
+      bgAudio.addEventListener("loadedmetadata", syncTrackProgress);
+      bgAudio.addEventListener("timeupdate", syncTrackProgress);
+      bgAudio.addEventListener("error", () => {
+        audioPlaying = false;
+        syncVinylUI();
+      });
+
+      vinylSeek.addEventListener("input", () => {
+        if (Number.isFinite(bgAudio.duration) && bgAudio.duration > 0) {
+          bgAudio.currentTime = (Number(vinylSeek.value) / 100) * bgAudio.duration;
+          syncTrackProgress();
+        } else {
+          vinylSeek.value = "0";
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && vinylOpen && panelExpanded) {
+          panelExpanded = false;
+          syncVinylUI();
+        }
+      });
+
+      // Optional 3D drag orbit on open background areas without interfering with scrolling or buttons
+      window.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, a, input, .greeting-card, .envelope-btn, .vinyl-player")) return;
+        dragging = true;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        camYaw -= dx * 0.0055;
+        camPitch = Math.max(0.06, Math.min(0.72, camPitch + dy * 0.0038));
+      });
+      window.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+
+      // Progressive scroll-reveal
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+      function revealVisibleNow() {
+        const vh = window.innerHeight || 900;
+        revealEls.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.96 && r.bottom > 0) {
+            el.classList.add("is-in");
+          }
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-in"));
+      }
+      window.addEventListener("scroll", revealVisibleNow, { passive: true });
+
+      if (hasFixedScroll) {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({
+          top: Math.max(0, Math.min(1, fixedScrollParam)) * maxScroll,
+          behavior: "instant",
+        });
+      }
+      revealVisibleNow();
+
+      let lastFrameMs = performance.now();
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastFrameMs) * 0.001);
+        lastFrameMs = now;
+
+        const sec = hasFixedTime
+          ? fixedTimeParam
+          : (animPaused ? pausedSec : (now - timelineStartMs) * 0.001);
+        if (letterState === "intro" && sec >= 9.40) {
+          setLetterState("envelope");
+        }
+        if (autoOrbit && !dragging && !hasFixedTime && !animPaused) {
+          camYaw += dt * 0.14;
+        }
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const targetScrollP = hasFixedScroll
+          ? Math.max(0, Math.min(1, fixedScrollParam))
+          : Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        smoothScrollP += (targetScrollP - smoothScrollP) * (hasFixedScroll ? 1.0 : 0.08);
+
+        const activeYaw = camYaw + smoothScrollP * 2.2;
+        const activePitch = Math.max(0.06, Math.min(0.72, camPitch + smoothScrollP * 0.18));
+        const activeDist = camDist - Math.sin(smoothScrollP * Math.PI) * 0.65;
+
+        // Pass 1: 3D raymarch scene
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboScene.fbo);
+        gl.viewport(0, 0, fboScene.w, fboScene.h);
+        gl.useProgram(sceneProg);
+        bindQuad(sceneProg);
+        gl.uniform2f(gl.getUniformLocation(sceneProg, "uRes"), fboScene.w, fboScene.h);
+        gl.uniform1f(gl.getUniformLocation(sceneProg, "uTime"), sec);
+        gl.uniform2f(gl.getUniformLocation(sceneProg, "uCamAngle"), activeYaw, activePitch);
+        gl.uniform1f(gl.getUniformLocation(sceneProg, "uCamDist"), activeDist);
+        gl.uniform1f(gl.getUniformLocation(sceneProg, "uTheme"), themeIdx);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        // Pass 2A: Horizontal Gaussian blur
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboBlurH.fbo);
+        gl.viewport(0, 0, fboBlurH.w, fboBlurH.h);
+        gl.useProgram(blurProg);
+        bindQuad(blurProg);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fboScene.tex);
+        gl.uniform1i(gl.getUniformLocation(blurProg, "uTex"), 0);
+        gl.uniform2f(gl.getUniformLocation(blurProg, "uDir"), 1.6 / fboBlurH.w, 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        // Pass 2B: Vertical Gaussian blur
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboBlurV.fbo);
+        gl.viewport(0, 0, fboBlurV.w, fboBlurV.h);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fboBlurH.tex);
+        gl.uniform1i(gl.getUniformLocation(blurProg, "uTex"), 0);
+        gl.uniform2f(gl.getUniformLocation(blurProg, "uDir"), 0.0, 1.6 / fboBlurV.h);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        // Pass 3: ASCII Magic post-processing -> fullscreen
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(asciiProg);
+        bindQuad(asciiProg);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fboScene.tex);
+        gl.uniform1i(gl.getUniformLocation(asciiProg, "uScene"), 0);
+
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, fboBlurV.tex);
+        gl.uniform1i(gl.getUniformLocation(asciiProg, "uBloom"), 1);
+
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, atlasTex);
+        gl.uniform1i(gl.getUniformLocation(asciiProg, "uAtlas"), 2);
+
+        const g = GRIDS[gridIdx];
+        const aspect = canvas.width / Math.max(1, canvas.height);
+        const gridCols = Math.max(120, Math.round(g.rows * aspect * 1.14));
+        gl.uniform2f(gl.getUniformLocation(asciiProg, "uGrid"), gridCols, g.rows);
+        gl.uniform2f(gl.getUniformLocation(asciiProg, "uRes"), canvas.width, canvas.height);
+        gl.uniform1f(gl.getUniformLocation(asciiProg, "uGlyphCount"), GLYPHS.length);
+        gl.uniform1f(gl.getUniformLocation(asciiProg, "uStyle"), styleIdx);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+
+</html>
